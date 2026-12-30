@@ -50,3 +50,7 @@ cluster-demo:
 compose-demo:
 	bash scripts/live.sh compose
 	$(MAKE) html
+
+.PHONY: chart-render
+chart-render:
+	pnpm exec tsx scripts/render.ts "$(VALUES)"

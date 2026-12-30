@@ -1,0 +1,36 @@
+[
+  {
+    "version": "0.1.0",
+    "digest": "c64582de77fedada551ed28b3ad3718f9e7c471b1add06b06d5ac9895240c732",
+    "resources": 31,
+    "kinds": {
+      "ServiceAccount": 1,
+      "ConfigMap": 3,
+      "Service": 11,
+      "Deployment": 9,
+      "Job": 5,
+      "ClusterRole": 1,
+      "ClusterRoleBinding": 1
+    },
+    "errors": []
+  },
+  {
+    "version": "1.1.0",
+    "digest": "8c6ff78ca1a459475b7e92249ae3d2da14a2b70c729f6a1a78f41e6a17c90705",
+    "resources": 44,
+    "kinds": {
+      "ServiceAccount": 1,
+      "Secret": 9,
+      "ConfigMap": 6,
+      "Service": 11,
+      "Deployment": 9,
+      "Job": 5,
+      "Namespace": 1,
+      "ClusterRole": 1,
+      "ClusterRoleBinding": 1
+    },
+    "errors": [
+      "Namespace: DUPLICATE_KEY"
+    ]
+  }
+]
