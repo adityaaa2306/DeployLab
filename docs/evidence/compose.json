@@ -1,0 +1,3369 @@
+{
+  "mode": "compose",
+  "acceptance": {
+    "maxFailures": 0,
+    "minPassRate": 1
+  },
+  "baseline": {
+    "phase": "baseline",
+    "version": "1.4.0",
+    "chart": "0.1.0",
+    "healthy": true,
+    "state": {
+      "intact": true,
+      "previous": 0,
+      "total": 15
+    },
+    "results": [
+      {
+        "id": "lost-ack",
+        "name": "Webhook retry deduplication",
+        "fault": "retry",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "status": 200,
+          "deliveries": 2,
+          "payload": true
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 2
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Webhook retry deduplication"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 4,
+            "component": "Fault",
+            "detail": "Acknowledgment dropped • new delivery ID"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Duplicate suppressed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 7,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "name": "Revoked OAuth consent",
+        "fault": "revoke",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 401,
+          "success": false,
+          "provider": 401
+        },
+        "group": "Authentication",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 401,
+          "success": false,
+          "provider": 401,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Revoked OAuth consent"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "OAuth",
+            "detail": "Token revoked"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Provider rejected consent • HTTP 401 • upstream 401"
+          },
+          {
+            "step": 5,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 6,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "customer",
+        "name": "Customer override compatibility",
+        "fault": "overrides",
+        "severity": "high",
+        "expect": {
+          "issues": 0
+        },
+        "group": "Deployment",
+        "observed": {
+          "issues": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Customer override compatibility"
+          },
+          {
+            "step": 2,
+            "component": "Helm",
+            "detail": "Analyzed composio 0.1.0 • 2 dependencies"
+          },
+          {
+            "step": 3,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "signed",
+        "name": "Signed GitHub issue delivery",
+        "fault": "valid",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "status": 200,
+          "payload": true
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 1,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 1
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Signed GitHub issue delivery"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "forged",
+        "name": "Invalid webhook signature",
+        "fault": "tamper",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 401
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 401,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Invalid webhook signature"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Signature rejected • HTTP 401"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "duplicate",
+        "name": "Identical delivery replay",
+        "fault": "replay",
+        "severity": "high",
+        "expect": {
+          "messages": 1,
+          "deliveries": 2
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 2
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Identical delivery replay"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 4,
+            "component": "Fault",
+            "detail": "Identical signed request replayed"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Duplicate suppressed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 7,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "interrupted",
+        "name": "Interrupted event processing",
+        "fault": "interrupt",
+        "severity": "high",
+        "expect": {
+          "messages": 1,
+          "status": 200,
+          "deliveries": 2,
+          "recovered": true
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 1,
+          "recovered": true
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Interrupted event processing"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Interrupted before commit • HTTP 503"
+          },
+          {
+            "step": 4,
+            "component": "Fault",
+            "detail": "Retry after HTTP 503"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 7,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "expired",
+        "name": "Expired access token",
+        "fault": "expiry",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "refreshes": 1,
+          "success": true
+        },
+        "group": "Authentication",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 1,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 1,
+          "completed": 1
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Expired access token"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "OAuth",
+            "detail": "Token expired"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 5,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 6,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "concurrent",
+        "name": "Concurrent token refresh",
+        "fault": "race",
+        "severity": "high",
+        "expect": {
+          "messages": 8,
+          "refreshes": 1,
+          "completed": 8
+        },
+        "group": "Authentication",
+        "observed": {
+          "messages": 8,
+          "payload": true,
+          "deliveries": 8,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 1,
+          "completed": 8
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Concurrent token refresh"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "OAuth",
+            "detail": "Token expired"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 7,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 8,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 9,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 10,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 11,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 12,
+            "component": "Ledger",
+            "detail": "8 Slack messages observed"
+          },
+          {
+            "step": 13,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "recovery",
+        "name": "Worker restart recovery",
+        "fault": "restart",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "recovered": true,
+          "payload": true
+        },
+        "group": "Workflow",
+        "observed": {
+          "recovered": true,
+          "messages": 1,
+          "payload": true
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Worker restart recovery"
+          },
+          {
+            "step": 2,
+            "component": "Temporal",
+            "detail": "Checkpoint queried • workflow waiting"
+          },
+          {
+            "step": 3,
+            "component": "Temporal",
+            "detail": "Signal processed • activity completed on replacement worker"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "input",
+        "name": "Slack tool schema compatibility",
+        "fault": "schema",
+        "severity": "high",
+        "expect": {
+          "messages": 0,
+          "status": 422
+        },
+        "group": "Tools",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 422,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Slack tool schema compatibility"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Tool input rejected • HTTP 422"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "isolation",
+        "name": "Cross-tenant access denial",
+        "fault": "tenant",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 403
+        },
+        "group": "Governance",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 403,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Cross-tenant access denial"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Policy denied • HTTP 403"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "permissions",
+        "name": "Missing chat write scope",
+        "fault": "scope",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 403
+        },
+        "group": "Governance",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 403,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Missing chat write scope"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Policy denied • HTTP 403"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "charts",
+        "name": "Bundled chart dependencies",
+        "fault": "dependencies",
+        "severity": "high",
+        "expect": {
+          "issues": 0
+        },
+        "group": "Deployment",
+        "observed": {
+          "issues": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Bundled chart dependencies"
+          },
+          {
+            "step": 2,
+            "component": "Helm",
+            "detail": "Analyzed composio 0.1.0 • 2 dependencies"
+          },
+          {
+            "step": 3,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "connectivity",
+        "name": "Storage connection loss",
+        "fault": "outage",
+        "severity": "high",
+        "expect": {
+          "messages": 1,
+          "deliveries": 2,
+          "recovered": true
+        },
+        "group": "Workflow",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 1,
+          "recovered": true
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Storage connection loss"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Network",
+            "detail": "Storage connection disabled"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Storage unavailable • HTTP 503"
+          },
+          {
+            "step": 5,
+            "component": "Fault",
+            "detail": "Retry after HTTP 503"
+          },
+          {
+            "step": 6,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 7,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 8,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      }
+    ],
+    "accepted": true
+  },
+  "candidate": {
+    "phase": "candidate",
+    "version": "1.5.0-rc.1",
+    "chart": "1.1.0",
+    "healthy": true,
+    "state": {
+      "intact": true,
+      "previous": 15,
+      "total": 31
+    },
+    "results": [
+      {
+        "id": "lost-ack",
+        "name": "Webhook retry deduplication",
+        "fault": "retry",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "status": 200,
+          "deliveries": 2,
+          "payload": true
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 2,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 2
+        },
+        "mismatches": [
+          "messages"
+        ],
+        "passed": false,
+        "diagnosis": {
+          "component": "Webhook adapter",
+          "cause": "Duplicate downstream action",
+          "detail": "2 deliveries of one issue produced 2 Slack messages after acknowledgment loss.",
+          "fix": "Use a tenant-scoped event ID as the durable idempotency key. Commit the receipt and action atomically before acknowledgment."
+        },
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Webhook retry deduplication"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 4,
+            "component": "Fault",
+            "detail": "Acknowledgment dropped • new delivery ID"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Ledger",
+            "detail": "2 Slack messages observed"
+          },
+          {
+            "step": 7,
+            "component": "Assertion",
+            "detail": "Mismatch • messages"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "name": "Revoked OAuth consent",
+        "fault": "revoke",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 401,
+          "success": false,
+          "provider": 401
+        },
+        "group": "Authentication",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 200,
+          "success": true,
+          "provider": 401,
+          "refreshes": 0,
+          "completed": 1
+        },
+        "mismatches": [
+          "status",
+          "success"
+        ],
+        "passed": false,
+        "diagnosis": {
+          "component": "OAuth adapter",
+          "cause": "False success after revocation",
+          "detail": "The provider returned 401 while the adapter reported success (HTTP 200).",
+          "fix": "Propagate the denial, invalidate the connection and require renewed consent."
+        },
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Revoked OAuth consent"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "OAuth",
+            "detail": "Token revoked"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Provider rejected consent • HTTP 200 • upstream 401"
+          },
+          {
+            "step": 5,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 6,
+            "component": "Assertion",
+            "detail": "Mismatch • status, success"
+          }
+        ]
+      },
+      {
+        "id": "customer",
+        "name": "Customer override compatibility",
+        "fault": "overrides",
+        "severity": "high",
+        "expect": {
+          "issues": 0
+        },
+        "group": "Deployment",
+        "observed": {
+          "issues": 1
+        },
+        "mismatches": [
+          "issues"
+        ],
+        "passed": false,
+        "diagnosis": {
+          "component": "Helm values",
+          "cause": "Incompatible customer configuration",
+          "detail": "The chart check found 1 override or deployment risk(s). See the values trace.",
+          "fix": "Map removed keys to supported configuration and validate external storage before upgrade."
+        },
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Customer override compatibility"
+          },
+          {
+            "step": 2,
+            "component": "Helm",
+            "detail": "Analyzed composio 1.1.0 • 2 dependencies"
+          },
+          {
+            "step": 3,
+            "component": "Values",
+            "detail": "Undeclared override: minio.enabled"
+          },
+          {
+            "step": 4,
+            "component": "Assertion",
+            "detail": "Mismatch • issues"
+          }
+        ]
+      },
+      {
+        "id": "signed",
+        "name": "Signed GitHub issue delivery",
+        "fault": "valid",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "status": 200,
+          "payload": true
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 1,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 1
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Signed GitHub issue delivery"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "forged",
+        "name": "Invalid webhook signature",
+        "fault": "tamper",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 401
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 401,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Invalid webhook signature"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Signature rejected • HTTP 401"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "duplicate",
+        "name": "Identical delivery replay",
+        "fault": "replay",
+        "severity": "high",
+        "expect": {
+          "messages": 1,
+          "deliveries": 2
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 2
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Identical delivery replay"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 4,
+            "component": "Fault",
+            "detail": "Identical signed request replayed"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Duplicate suppressed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 7,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "interrupted",
+        "name": "Interrupted event processing",
+        "fault": "interrupt",
+        "severity": "high",
+        "expect": {
+          "messages": 1,
+          "status": 200,
+          "deliveries": 2,
+          "recovered": true
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 1,
+          "recovered": true
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Interrupted event processing"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Interrupted before commit • HTTP 503"
+          },
+          {
+            "step": 4,
+            "component": "Fault",
+            "detail": "Retry after HTTP 503"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 7,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "expired",
+        "name": "Expired access token",
+        "fault": "expiry",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "refreshes": 1,
+          "success": true
+        },
+        "group": "Authentication",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 1,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 1,
+          "completed": 1
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Expired access token"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "OAuth",
+            "detail": "Token expired"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 5,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 6,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "concurrent",
+        "name": "Concurrent token refresh",
+        "fault": "race",
+        "severity": "high",
+        "expect": {
+          "messages": 8,
+          "refreshes": 1,
+          "completed": 8
+        },
+        "group": "Authentication",
+        "observed": {
+          "messages": 8,
+          "payload": true,
+          "deliveries": 8,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 1,
+          "completed": 8
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Concurrent token refresh"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "OAuth",
+            "detail": "Token expired"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 7,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 8,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 9,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 10,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 11,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 12,
+            "component": "Ledger",
+            "detail": "8 Slack messages observed"
+          },
+          {
+            "step": 13,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "recovery",
+        "name": "Worker restart recovery",
+        "fault": "restart",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "recovered": true,
+          "payload": true
+        },
+        "group": "Workflow",
+        "observed": {
+          "recovered": true,
+          "messages": 1,
+          "payload": true
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Worker restart recovery"
+          },
+          {
+            "step": 2,
+            "component": "Temporal",
+            "detail": "Checkpoint queried • workflow waiting"
+          },
+          {
+            "step": 3,
+            "component": "Temporal",
+            "detail": "Signal processed • activity completed on replacement worker"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "input",
+        "name": "Slack tool schema compatibility",
+        "fault": "schema",
+        "severity": "high",
+        "expect": {
+          "messages": 0,
+          "status": 422
+        },
+        "group": "Tools",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 422,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Slack tool schema compatibility"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Tool input rejected • HTTP 422"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "isolation",
+        "name": "Cross-tenant access denial",
+        "fault": "tenant",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 403
+        },
+        "group": "Governance",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 403,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Cross-tenant access denial"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Policy denied • HTTP 403"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "permissions",
+        "name": "Missing chat write scope",
+        "fault": "scope",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 403
+        },
+        "group": "Governance",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 403,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Missing chat write scope"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Policy denied • HTTP 403"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "charts",
+        "name": "Bundled chart dependencies",
+        "fault": "dependencies",
+        "severity": "high",
+        "expect": {
+          "issues": 0
+        },
+        "group": "Deployment",
+        "observed": {
+          "issues": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Bundled chart dependencies"
+          },
+          {
+            "step": 2,
+            "component": "Helm",
+            "detail": "Analyzed composio 1.1.0 • 2 dependencies"
+          },
+          {
+            "step": 3,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "connectivity",
+        "name": "Storage connection loss",
+        "fault": "outage",
+        "severity": "high",
+        "expect": {
+          "messages": 1,
+          "deliveries": 2,
+          "recovered": true
+        },
+        "group": "Workflow",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 1,
+          "recovered": true
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Storage connection loss"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Network",
+            "detail": "Storage connection disabled"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Storage unavailable • HTTP 503"
+          },
+          {
+            "step": 5,
+            "component": "Fault",
+            "detail": "Retry after HTTP 503"
+          },
+          {
+            "step": 6,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 7,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 8,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      }
+    ],
+    "accepted": false
+  },
+  "rollback": {
+    "phase": "rollback",
+    "version": "1.4.0",
+    "chart": "0.1.0",
+    "healthy": true,
+    "state": {
+      "intact": true,
+      "previous": 31,
+      "total": 46
+    },
+    "results": [
+      {
+        "id": "lost-ack",
+        "name": "Webhook retry deduplication",
+        "fault": "retry",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "status": 200,
+          "deliveries": 2,
+          "payload": true
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 2
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Webhook retry deduplication"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 4,
+            "component": "Fault",
+            "detail": "Acknowledgment dropped • new delivery ID"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Duplicate suppressed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 7,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "consent",
+        "name": "Revoked OAuth consent",
+        "fault": "revoke",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 401,
+          "success": false,
+          "provider": 401
+        },
+        "group": "Authentication",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 401,
+          "success": false,
+          "provider": 401,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Revoked OAuth consent"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "OAuth",
+            "detail": "Token revoked"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Provider rejected consent • HTTP 401 • upstream 401"
+          },
+          {
+            "step": 5,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 6,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "customer",
+        "name": "Customer override compatibility",
+        "fault": "overrides",
+        "severity": "high",
+        "expect": {
+          "issues": 0
+        },
+        "group": "Deployment",
+        "observed": {
+          "issues": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Customer override compatibility"
+          },
+          {
+            "step": 2,
+            "component": "Helm",
+            "detail": "Analyzed composio 0.1.0 • 2 dependencies"
+          },
+          {
+            "step": 3,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "signed",
+        "name": "Signed GitHub issue delivery",
+        "fault": "valid",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "status": 200,
+          "payload": true
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 1,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 1
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Signed GitHub issue delivery"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "forged",
+        "name": "Invalid webhook signature",
+        "fault": "tamper",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 401
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 401,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Invalid webhook signature"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Signature rejected • HTTP 401"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "duplicate",
+        "name": "Identical delivery replay",
+        "fault": "replay",
+        "severity": "high",
+        "expect": {
+          "messages": 1,
+          "deliveries": 2
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 2
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Identical delivery replay"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 4,
+            "component": "Fault",
+            "detail": "Identical signed request replayed"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Duplicate suppressed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 7,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "interrupted",
+        "name": "Interrupted event processing",
+        "fault": "interrupt",
+        "severity": "high",
+        "expect": {
+          "messages": 1,
+          "status": 200,
+          "deliveries": 2,
+          "recovered": true
+        },
+        "group": "Triggers",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 1,
+          "recovered": true
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Interrupted event processing"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Interrupted before commit • HTTP 503"
+          },
+          {
+            "step": 4,
+            "component": "Fault",
+            "detail": "Retry after HTTP 503"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 7,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "expired",
+        "name": "Expired access token",
+        "fault": "expiry",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "refreshes": 1,
+          "success": true
+        },
+        "group": "Authentication",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 1,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 1,
+          "completed": 1
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Expired access token"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "OAuth",
+            "detail": "Token expired"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 5,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 6,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "concurrent",
+        "name": "Concurrent token refresh",
+        "fault": "race",
+        "severity": "high",
+        "expect": {
+          "messages": 8,
+          "refreshes": 1,
+          "completed": 8
+        },
+        "group": "Authentication",
+        "observed": {
+          "messages": 8,
+          "payload": true,
+          "deliveries": 8,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 1,
+          "completed": 8
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Concurrent token refresh"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "OAuth",
+            "detail": "Token expired"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 5,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 6,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 7,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 8,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 9,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 10,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 11,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 12,
+            "component": "Ledger",
+            "detail": "8 Slack messages observed"
+          },
+          {
+            "step": 13,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "recovery",
+        "name": "Worker restart recovery",
+        "fault": "restart",
+        "severity": "critical",
+        "expect": {
+          "messages": 1,
+          "recovered": true,
+          "payload": true
+        },
+        "group": "Workflow",
+        "observed": {
+          "recovered": true,
+          "messages": 1,
+          "payload": true
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Worker restart recovery"
+          },
+          {
+            "step": 2,
+            "component": "Temporal",
+            "detail": "Checkpoint queried • workflow waiting"
+          },
+          {
+            "step": 3,
+            "component": "Temporal",
+            "detail": "Signal processed • activity completed on replacement worker"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "input",
+        "name": "Slack tool schema compatibility",
+        "fault": "schema",
+        "severity": "high",
+        "expect": {
+          "messages": 0,
+          "status": 422
+        },
+        "group": "Tools",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 422,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Slack tool schema compatibility"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Tool input rejected • HTTP 422"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "isolation",
+        "name": "Cross-tenant access denial",
+        "fault": "tenant",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 403
+        },
+        "group": "Governance",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 403,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Cross-tenant access denial"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Policy denied • HTTP 403"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "permissions",
+        "name": "Missing chat write scope",
+        "fault": "scope",
+        "severity": "critical",
+        "expect": {
+          "messages": 0,
+          "status": 403
+        },
+        "group": "Governance",
+        "observed": {
+          "messages": 0,
+          "payload": false,
+          "deliveries": 1,
+          "status": 403,
+          "success": false,
+          "refreshes": 0,
+          "completed": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Missing chat write scope"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Adapter",
+            "detail": "Policy denied • HTTP 403"
+          },
+          {
+            "step": 4,
+            "component": "Ledger",
+            "detail": "0 Slack messages observed"
+          },
+          {
+            "step": 5,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "charts",
+        "name": "Bundled chart dependencies",
+        "fault": "dependencies",
+        "severity": "high",
+        "expect": {
+          "issues": 0
+        },
+        "group": "Deployment",
+        "observed": {
+          "issues": 0
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Bundled chart dependencies"
+          },
+          {
+            "step": 2,
+            "component": "Helm",
+            "detail": "Analyzed composio 0.1.0 • 2 dependencies"
+          },
+          {
+            "step": 3,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      },
+      {
+        "id": "connectivity",
+        "name": "Storage connection loss",
+        "fault": "outage",
+        "severity": "high",
+        "expect": {
+          "messages": 1,
+          "deliveries": 2,
+          "recovered": true
+        },
+        "group": "Workflow",
+        "observed": {
+          "messages": 1,
+          "payload": true,
+          "deliveries": 2,
+          "status": 200,
+          "success": true,
+          "provider": 200,
+          "refreshes": 0,
+          "completed": 1,
+          "recovered": true
+        },
+        "mismatches": [],
+        "passed": true,
+        "diagnosis": null,
+        "events": [
+          {
+            "step": 1,
+            "component": "Contract",
+            "detail": "Storage connection loss"
+          },
+          {
+            "step": 2,
+            "component": "GitHub",
+            "detail": "Issue opened • Fix login"
+          },
+          {
+            "step": 3,
+            "component": "Network",
+            "detail": "Storage connection disabled"
+          },
+          {
+            "step": 4,
+            "component": "Adapter",
+            "detail": "Storage unavailable • HTTP 503"
+          },
+          {
+            "step": 5,
+            "component": "Fault",
+            "detail": "Retry after HTTP 503"
+          },
+          {
+            "step": 6,
+            "component": "Adapter",
+            "detail": "Slack message committed • HTTP 200 • upstream 200"
+          },
+          {
+            "step": 7,
+            "component": "Ledger",
+            "detail": "1 Slack message observed"
+          },
+          {
+            "step": 8,
+            "component": "Assertion",
+            "detail": "All expectations met"
+          }
+        ]
+      }
+    ],
+    "accepted": true
+  },
+  "reason": null,
+  "verified": true,
+  "blocked": true,
+  "diff": {
+    "baseline": {
+      "version": "0.1.0",
+      "url": "https://raw.githubusercontent.com/ComposioHQ/helm-charts/bec66eda0cc09198ae0391f52e6ff4e3ca1fcaa1/helm-release/composio-0.1.0.tgz",
+      "digest": "c64582de77fedada551ed28b3ad3718f9e7c471b1add06b06d5ac9895240c732",
+      "dependencies": [
+        {
+          "condition": "redis.enabled",
+          "name": "redis",
+          "repository": "https://charts.bitnami.com/bitnami",
+          "version": "17.11.3"
+        },
+        {
+          "alias": "temporal",
+          "name": "temporal",
+          "repository": "file://./charts/temporal",
+          "version": "0.68.1"
+        }
+      ],
+      "bundled": {
+        "redis": "17.11.3",
+        "temporal": "0.68.1"
+      },
+      "issues": []
+    },
+    "candidate": {
+      "version": "1.1.0",
+      "url": "https://raw.githubusercontent.com/ComposioHQ/helm-charts/bec66eda0cc09198ae0391f52e6ff4e3ca1fcaa1/helm-release/composio-1.1.0.tgz",
+      "digest": "8c6ff78ca1a459475b7e92249ae3d2da14a2b70c729f6a1a78f41e6a17c90705",
+      "dependencies": [
+        {
+          "condition": "redis.enabled",
+          "name": "redis",
+          "repository": "https://charts.bitnami.com/bitnami",
+          "version": "17.11.3"
+        },
+        {
+          "alias": "temporal",
+          "name": "temporal",
+          "repository": "file://./charts/temporal",
+          "version": "0.68.1"
+        }
+      ],
+      "bundled": {
+        "redis": "17.11.3",
+        "temporal": "0.68.1"
+      },
+      "issues": [
+        "Undeclared override: minio.enabled"
+      ]
+    },
+    "changes": [
+      {
+        "path": "apollo.dbInit.image.tag",
+        "before": {
+          "type": "string",
+          "value": "release-20251209_00"
+        },
+        "after": {
+          "type": "string",
+          "value": "495d325"
+        },
+        "overridden": false
+      },
+      {
+        "path": "apollo.image.tag",
+        "before": {
+          "type": "string",
+          "value": "release-20251209_00"
+        },
+        "after": {
+          "type": "string",
+          "value": "495d325"
+        },
+        "overridden": false
+      },
+      {
+        "path": "apollo.objectStorage.accessKey.key",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "apollo.objectStorage.accessKey.secretName",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "apollo.objectStorage.azureConnectionString.key",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "apollo.objectStorage.azureConnectionString.secretName",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "apollo.objectStorage.secretKey.key",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "apollo.objectStorage.secretKey.secretName",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.apollo.database",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.apollo.host",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.apollo.password.key",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.apollo.password.secretRef",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.apollo.port",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.apollo.sslmode",
+        "before": null,
+        "after": {
+          "type": "string",
+          "value": "require"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.apollo.user",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.thermos.database",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.thermos.host",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.thermos.password.key",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.thermos.password.secretRef",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.thermos.port",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.thermos.sslmode",
+        "before": null,
+        "after": {
+          "type": "string",
+          "value": "require"
+        },
+        "overridden": false
+      },
+      {
+        "path": "database.thermos.user",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "mercury.awsLambda.enabled",
+        "before": null,
+        "after": {
+          "type": "boolean",
+          "value": false
+        },
+        "overridden": false
+      },
+      {
+        "path": "mercury.awsLambda.secretRef.name",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "mercury.image.tag",
+        "before": {
+          "type": "string",
+          "value": "release-20251209_00"
+        },
+        "after": {
+          "type": "string",
+          "value": "495d325"
+        },
+        "overridden": false
+      },
+      {
+        "path": "minio.auth.rootPassword",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.auth.rootUser",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.enabled",
+        "before": {
+          "type": "boolean",
+          "value": false
+        },
+        "after": null,
+        "overridden": true
+      },
+      {
+        "path": "minio.extraEnvVars",
+        "before": {
+          "type": "array"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.image.pullPolicy",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.image.repository",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.image.tag",
+        "before": {
+          "type": "string",
+          "value": "release-20251209_00"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.livenessProbe.httpGet.path",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.livenessProbe.httpGet.port",
+        "before": {
+          "type": "number"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.livenessProbe.initialDelaySeconds",
+        "before": {
+          "type": "number"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.livenessProbe.periodSeconds",
+        "before": {
+          "type": "number"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.persistence.accessMode",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.persistence.enabled",
+        "before": {
+          "type": "boolean",
+          "value": true
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.persistence.size",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.persistence.storageClass",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.readinessProbe.httpGet.path",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.readinessProbe.httpGet.port",
+        "before": {
+          "type": "number"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.readinessProbe.initialDelaySeconds",
+        "before": {
+          "type": "number"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.readinessProbe.periodSeconds",
+        "before": {
+          "type": "number"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.replicaCount",
+        "before": {
+          "type": "number",
+          "value": 1
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.resources.limits.cpu",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.resources.limits.memory",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.resources.requests.cpu",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.resources.requests.memory",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.service.type",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.strategy.rollingUpdate.maxSurge",
+        "before": {
+          "type": "number"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.strategy.rollingUpdate.maxUnavailable",
+        "before": {
+          "type": "number"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "minio.strategy.type",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "openAI.enabled",
+        "before": null,
+        "after": {
+          "type": "boolean",
+          "value": false
+        },
+        "overridden": false
+      },
+      {
+        "path": "openAI.key",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "openAI.secretRef",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "redisConnection.host",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "redisConnection.password.key",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "redisConnection.password.secretRef",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "redisConnection.port",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "redisConnection.username",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "smtp.host",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "smtp.password.key",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "smtp.password.secretRef",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "smtp.port",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "smtp.username",
+        "before": null,
+        "after": {
+          "type": "string"
+        },
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.analyzers.customChecks",
+        "before": {
+          "type": "boolean"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.analyzers.minCPU",
+        "before": {
+          "type": "number"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.analyzers.minMemoryGB",
+        "before": {
+          "type": "number"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.analyzers.minNodes",
+        "before": {
+          "type": "number"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.collectors.database.enabled",
+        "before": {
+          "type": "boolean",
+          "value": false
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.collectors.metrics.enabled",
+        "before": {
+          "type": "boolean",
+          "value": false
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.customAnalyzers",
+        "before": {
+          "type": "array"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.customCollectors",
+        "before": {
+          "type": "array"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.customRedactors",
+        "before": {
+          "type": "array"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.enabled",
+        "before": {
+          "type": "boolean",
+          "value": false
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.interactive",
+        "before": {
+          "type": "boolean"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.outputPath",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.persistence.enabled",
+        "before": {
+          "type": "boolean",
+          "value": false
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.persistence.size",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.persistence.storageClass",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.redact",
+        "before": {
+          "type": "boolean"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.resources.limits.cpu",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.resources.limits.memory",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.resources.requests.cpu",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.resources.requests.memory",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.supportEmail",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "supportBundle.troubleshootVersion",
+        "before": {
+          "type": "string"
+        },
+        "after": null,
+        "overridden": false
+      },
+      {
+        "path": "thermos.dbInit.image.tag",
+        "before": {
+          "type": "string",
+          "value": "release-20251209_00"
+        },
+        "after": {
+          "type": "string",
+          "value": "495d325"
+        },
+        "overridden": false
+      },
+      {
+        "path": "thermos.image.tag",
+        "before": {
+          "type": "string",
+          "value": "release-20251209_00"
+        },
+        "after": {
+          "type": "string",
+          "value": "495d325"
+        },
+        "overridden": false
+      }
+    ]
+  }
+}

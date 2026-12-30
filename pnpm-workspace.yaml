@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  "@temporalio/core-bridge": true
+  "@tailwindcss/oxide": true
+  "@swc/core": true
+  protobufjs: true

@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${PGPASSWORD:?}
+    ports: ["127.0.0.1:25432:5432"]
+    volumes: ["ledger:/var/lib/postgresql/data"]
+  proxy:
+    image: ghcr.io/shopify/toxiproxy:2.12.0
+    command: ["-host","0.0.0.0"]
+    ports: ["127.0.0.1:28474:8474"]
+  temporal:
+    image: temporalio/temporal:1.4.1
+    environment:
+      NO_PROXY: "0.0.0.0,127.0.0.1,localhost,temporal"
+      no_proxy: "0.0.0.0,127.0.0.1,localhost,temporal"
+    command: ["server","start-dev","--ip","0.0.0.0","--headless"]
+    ports: ["127.0.0.1:27233:7233"]
+  adapter:
+    image: deploylab:local
+    environment: &env
+      PGPASSWORD: ${PGPASSWORD:?}
+      SIGNING_KEY: ${SIGNING_KEY:?}
+      RELEASE: ${RELEASE:-stable}
+    ports: ["127.0.0.1:28080:8080"]
+    restart: on-failure
+  worker:
+    image: deploylab:local
+    command: ["node","--import","tsx","src/worker.ts"]
+    environment: *env
+    restart: on-failure
+volumes:
+  ledger:

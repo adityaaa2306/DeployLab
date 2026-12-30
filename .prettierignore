@@ -1,0 +1,8 @@
+.cache
+dist
+reports
+fixtures
+pnpm-lock.yaml
+cluster
+infra
+docs/evidence

@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ledger
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+{{- range $name,$port := dict "proxy" 8474 "temporal" 7233 "db" 5432 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: {{ $name }}}
+  template:
+    metadata:
+      labels: {app: {{ $name }}}
+    spec:
+      automountServiceAccountToken: false
+      {{- if eq $name "db" }}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: ledger}
+      {{- end }}
+      containers:
+        - name: {{ $name }}
+          readinessProbe:
+            tcpSocket: {port: {{ $port }}}
+            periodSeconds: 2
+          {{- if eq $name "db" }}
+          image: postgres:16-alpine
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: lab-auth, key: PGPASSWORD}
+            - {name: PGDATA, value: /var/lib/postgresql/data/db}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+          {{- else if eq $name "temporal" }}
+          image: temporalio/temporal:1.4.1
+          args: ["server","start-dev","--ip","0.0.0.0","--headless"]
+          {{- else }}
+          image: ghcr.io/shopify/toxiproxy:2.12.0
+          args: ["-host","0.0.0.0"]
+          {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+spec:
+  selector: {app: {{ $name }}}
+  ports:
+    - {name: primary, port: {{ $port }}}
+    {{- if eq $name "proxy" }}
+    - {name: postgres, port: 15432}
+    {{- end }}
+{{- end }}

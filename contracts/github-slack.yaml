@@ -1,0 +1,79 @@
+acceptance:
+  maxFailures: 0
+  minPassRate: 1
+scenarios:
+  - id: lost-ack
+    name: Webhook retry deduplication
+    fault: retry
+    severity: critical
+    expect: { messages: 1, deliveries: 2, status: 200, payload: true }
+  - id: consent
+    name: Revoked OAuth consent
+    fault: revoke
+    severity: critical
+    expect: { success: false, provider: 401, status: 401, messages: 0 }
+  - id: customer
+    name: Customer override compatibility
+    fault: overrides
+    severity: high
+    expect: { issues: 0 }
+  - id: signed
+    name: Signed GitHub issue delivery
+    fault: valid
+    severity: critical
+    expect: { messages: 1, status: 200, payload: true }
+  - id: forged
+    name: Invalid webhook signature
+    fault: tamper
+    severity: critical
+    expect: { status: 401, messages: 0 }
+  - id: duplicate
+    name: Identical delivery replay
+    fault: replay
+    severity: high
+    expect: { messages: 1, deliveries: 2 }
+  - id: interrupted
+    name: Interrupted event processing
+    fault: interrupt
+    severity: high
+    expect: { messages: 1, status: 200, deliveries: 2, recovered: true }
+  - id: expired
+    name: Expired access token
+    fault: expiry
+    severity: critical
+    expect: { refreshes: 1, messages: 1, success: true }
+  - id: concurrent
+    name: Concurrent token refresh
+    fault: race
+    severity: high
+    expect: { refreshes: 1, messages: 8, completed: 8 }
+  - id: recovery
+    name: Worker restart recovery
+    fault: restart
+    severity: critical
+    expect: { recovered: true, messages: 1, payload: true }
+  - id: input
+    name: Slack tool schema compatibility
+    fault: schema
+    severity: high
+    expect: { status: 422, messages: 0 }
+  - id: isolation
+    name: Cross-tenant access denial
+    fault: tenant
+    severity: critical
+    expect: { status: 403, messages: 0 }
+  - id: permissions
+    name: Missing chat write scope
+    fault: scope
+    severity: critical
+    expect: { status: 403, messages: 0 }
+  - id: charts
+    name: Bundled chart dependencies
+    fault: dependencies
+    severity: high
+    expect: { issues: 0 }
+  - id: connectivity
+    name: Storage connection loss
+    fault: outage
+    severity: high
+    expect: { recovered: true, messages: 1, deliveries: 2 }

@@ -1,0 +1,1184 @@
+{
+  "version": "0.1.0",
+  "url": "https://raw.githubusercontent.com/ComposioHQ/helm-charts/bec66eda0cc09198ae0391f52e6ff4e3ca1fcaa1/helm-release/composio-0.1.0.tgz",
+  "digest": "c64582de77fedada551ed28b3ad3718f9e7c471b1add06b06d5ac9895240c732",
+  "dependencies": [
+    {
+      "condition": "redis.enabled",
+      "name": "redis",
+      "repository": "https://charts.bitnami.com/bitnami",
+      "version": "17.11.3"
+    },
+    {
+      "alias": "temporal",
+      "name": "temporal",
+      "repository": "file://./charts/temporal",
+      "version": "0.68.1"
+    }
+  ],
+  "bundled": {
+    "redis": "17.11.3",
+    "temporal": "0.68.1"
+  },
+  "values": {
+    "namespace.create": {
+      "type": "boolean"
+    },
+    "namespace.name": {
+      "type": "string"
+    },
+    "global.environment": {
+      "type": "string"
+    },
+    "global.domain": {
+      "type": "string"
+    },
+    "global.registry.name": {
+      "type": "string"
+    },
+    "global.imagePullSecrets": {
+      "type": "array"
+    },
+    "externalSecrets.ecr.token": {
+      "type": "string"
+    },
+    "externalSecrets.ecr.server": {
+      "type": "string"
+    },
+    "externalSecrets.ecr.username": {
+      "type": "string"
+    },
+    "externalPostgreSQL.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "externalRedis.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "redis.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "redis.auth.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "redis.auth.password": {
+      "type": "string"
+    },
+    "redis.architecture": {
+      "type": "string"
+    },
+    "redis.master.persistence.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "redis.master.persistence.size": {
+      "type": "string"
+    },
+    "redis.master.resources.requests.memory": {
+      "type": "string"
+    },
+    "redis.master.resources.requests.cpu": {
+      "type": "string"
+    },
+    "redis.master.resources.limits.memory": {
+      "type": "string"
+    },
+    "redis.master.resources.limits.cpu": {
+      "type": "string"
+    },
+    "redis.master.sysctlImage.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "redis.master.sysctl.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "apollo.replicaCount": {
+      "type": "number",
+      "value": 2
+    },
+    "apollo.image.repository": {
+      "type": "string"
+    },
+    "apollo.image.tag": {
+      "type": "string",
+      "value": "release-20251209_00"
+    },
+    "apollo.image.pullPolicy": {
+      "type": "string"
+    },
+    "apollo.ingress.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "apollo.ingress.className": {
+      "type": "string"
+    },
+    "apollo.ingress.annotations": {
+      "type": "object"
+    },
+    "apollo.ingress.host": {
+      "type": "string"
+    },
+    "apollo.ingress.tls": {
+      "type": "array"
+    },
+    "apollo.dbInit.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "apollo.dbInit.image.repository": {
+      "type": "string"
+    },
+    "apollo.dbInit.image.tag": {
+      "type": "string",
+      "value": "release-20251209_00"
+    },
+    "apollo.dbInit.image.pullPolicy": {
+      "type": "string"
+    },
+    "apollo.service.type": {
+      "type": "string"
+    },
+    "apollo.service.port": {
+      "type": "number"
+    },
+    "apollo.service.nodePort": {
+      "type": "number"
+    },
+    "apollo.resources.requests.memory": {
+      "type": "string"
+    },
+    "apollo.resources.requests.cpu": {
+      "type": "string"
+    },
+    "apollo.resources.limits.memory": {
+      "type": "string"
+    },
+    "apollo.resources.limits.cpu": {
+      "type": "string"
+    },
+    "apollo.database.urlSecret.name": {
+      "type": "string"
+    },
+    "apollo.database.urlSecret.key": {
+      "type": "string"
+    },
+    "apollo.smtp.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "apollo.smtp.smtpAuthorEmail": {
+      "type": "string"
+    },
+    "apollo.objectStorage.backend": {
+      "type": "string",
+      "value": "s3"
+    },
+    "apollo.objectStorage.namespaces.temp": {
+      "type": "string"
+    },
+    "apollo.objectStorage.namespaces.permanent": {
+      "type": "string"
+    },
+    "apollo.autoscaling.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "apollo.autoscaling.minReplicas": {
+      "type": "number"
+    },
+    "apollo.autoscaling.maxReplicas": {
+      "type": "number"
+    },
+    "apollo.autoscaling.targetCPUUtilizationPercentage": {
+      "type": "number"
+    },
+    "apollo.autoscaling.targetMemoryUtilizationPercentage": {
+      "type": "number"
+    },
+    "apollo.autoscaling.scaleDownStabilizationWindowSeconds": {
+      "type": "number"
+    },
+    "apollo.autoscaling.scaleDownPercent": {
+      "type": "number"
+    },
+    "apollo.autoscaling.scaleDownPeriodSeconds": {
+      "type": "number"
+    },
+    "apollo.autoscaling.scaleUpStabilizationWindowSeconds": {
+      "type": "number"
+    },
+    "apollo.autoscaling.scaleUpPercent": {
+      "type": "number"
+    },
+    "apollo.autoscaling.scaleUpPeriodSeconds": {
+      "type": "number"
+    },
+    "apollo.autoscaling.scaleUpPods": {
+      "type": "number"
+    },
+    "thermos.replicaCount": {
+      "type": "number",
+      "value": 2
+    },
+    "thermos.image.repository": {
+      "type": "string"
+    },
+    "thermos.image.tag": {
+      "type": "string",
+      "value": "release-20251209_00"
+    },
+    "thermos.image.pullPolicy": {
+      "type": "string"
+    },
+    "thermos.dbInit.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "thermos.dbInit.image.repository": {
+      "type": "string"
+    },
+    "thermos.dbInit.image.tag": {
+      "type": "string",
+      "value": "release-20251209_00"
+    },
+    "thermos.dbInit.image.pullPolicy": {
+      "type": "string"
+    },
+    "thermos.service.type": {
+      "type": "string"
+    },
+    "thermos.service.port": {
+      "type": "number"
+    },
+    "thermos.resources.requests.memory": {
+      "type": "string"
+    },
+    "thermos.resources.requests.cpu": {
+      "type": "string"
+    },
+    "thermos.resources.limits.memory": {
+      "type": "string"
+    },
+    "thermos.resources.limits.cpu": {
+      "type": "string"
+    },
+    "thermos.autoscaling.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "thermos.autoscaling.minReplicas": {
+      "type": "number"
+    },
+    "thermos.autoscaling.maxReplicas": {
+      "type": "number"
+    },
+    "thermos.autoscaling.targetCPUUtilizationPercentage": {
+      "type": "number"
+    },
+    "thermos.autoscaling.targetMemoryUtilizationPercentage": {
+      "type": "number"
+    },
+    "thermos.autoscaling.scaleDownStabilizationWindowSeconds": {
+      "type": "number"
+    },
+    "thermos.autoscaling.scaleDownPercent": {
+      "type": "number"
+    },
+    "thermos.autoscaling.scaleDownPeriodSeconds": {
+      "type": "number"
+    },
+    "thermos.autoscaling.scaleUpStabilizationWindowSeconds": {
+      "type": "number"
+    },
+    "thermos.autoscaling.scaleUpPercent": {
+      "type": "number"
+    },
+    "thermos.autoscaling.scaleUpPeriodSeconds": {
+      "type": "number"
+    },
+    "thermos.autoscaling.scaleUpPods": {
+      "type": "number"
+    },
+    "dbInit.adminEmail": {
+      "type": "string"
+    },
+    "dbInit.job.backoffLimit": {
+      "type": "number"
+    },
+    "dbInit.job.activeDeadlineSeconds": {
+      "type": "number"
+    },
+    "dbInit.job.restartPolicy": {
+      "type": "string"
+    },
+    "temporal.fullnameOverride": {
+      "type": "string"
+    },
+    "temporal.server.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "temporal.server.livenessProbe.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.server.readinessProbe.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.server.replicaCount": {
+      "type": "number",
+      "value": 2
+    },
+    "temporal.server.image.repository": {
+      "type": "string"
+    },
+    "temporal.server.image.tag": {
+      "type": "string",
+      "value": "1.28.0"
+    },
+    "temporal.server.image.pullPolicy": {
+      "type": "string"
+    },
+    "temporal.server.config.logLevel": {
+      "type": "string"
+    },
+    "temporal.server.config.numHistoryShards": {
+      "type": "number"
+    },
+    "temporal.server.config.persistence.defaultStore": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.default.driver": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.default.sql.driver": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.default.sql.host": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.default.sql.port": {
+      "type": "number"
+    },
+    "temporal.server.config.persistence.default.sql.database": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.default.sql.user": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.default.sql.existingSecret": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.default.sql.maxConns": {
+      "type": "number"
+    },
+    "temporal.server.config.persistence.default.sql.maxIdleConns": {
+      "type": "number"
+    },
+    "temporal.server.config.persistence.default.sql.maxConnLifetime": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.visibility.driver": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.visibility.sql.driver": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.visibility.sql.host": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.visibility.sql.port": {
+      "type": "number"
+    },
+    "temporal.server.config.persistence.visibility.sql.database": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.visibility.sql.user": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.visibility.sql.existingSecret": {
+      "type": "string"
+    },
+    "temporal.server.config.persistence.visibility.sql.maxConns": {
+      "type": "number"
+    },
+    "temporal.server.config.persistence.visibility.sql.maxIdleConns": {
+      "type": "number"
+    },
+    "temporal.server.config.persistence.visibility.sql.maxConnLifetime": {
+      "type": "string"
+    },
+    "temporal.server.config.namespaces.create": {
+      "type": "boolean"
+    },
+    "temporal.server.config.namespaces.namespace": {
+      "type": "array"
+    },
+    "temporal.server.frontend.livenessProbe.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.server.frontend.readinessProbe.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.server.frontend.service.type": {
+      "type": "string"
+    },
+    "temporal.server.frontend.service.port": {
+      "type": "number"
+    },
+    "temporal.server.frontend.service.membershipPort": {
+      "type": "number"
+    },
+    "temporal.server.frontend.service.httpPort": {
+      "type": "number"
+    },
+    "temporal.schema.createDatabase.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "temporal.schema.setup.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "temporal.schema.setup.backoffLimit": {
+      "type": "number"
+    },
+    "temporal.schema.update.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "temporal.schema.update.backoffLimit": {
+      "type": "number"
+    },
+    "temporal.web.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "temporal.web.replicaCount": {
+      "type": "number",
+      "value": 1
+    },
+    "temporal.web.image.repository": {
+      "type": "string"
+    },
+    "temporal.web.image.tag": {
+      "type": "string",
+      "value": "2.38.3"
+    },
+    "temporal.web.image.pullPolicy": {
+      "type": "string"
+    },
+    "temporal.web.service.type": {
+      "type": "string"
+    },
+    "temporal.web.service.port": {
+      "type": "number"
+    },
+    "temporal.web.service.membershipPort": {
+      "type": "number"
+    },
+    "temporal.web.service.httpPort": {
+      "type": "number"
+    },
+    "temporal.web.livenessProbe.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.web.readinessProbe.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.admintools.livenessProbe.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.admintools.readinessProbe.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.admintools.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "temporal.admintools.image.repository": {
+      "type": "string"
+    },
+    "temporal.admintools.image.tag": {
+      "type": "string",
+      "value": "1.28.0-tctl-1.18.2-cli-1.3.0"
+    },
+    "temporal.admintools.image.pullPolicy": {
+      "type": "string"
+    },
+    "temporal.cassandra.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.cassandra.image.repo": {
+      "type": "string"
+    },
+    "temporal.cassandra.image.tag": {
+      "type": "string",
+      "value": "3.11.3"
+    },
+    "temporal.cassandra.image.pullPolicy": {
+      "type": "string"
+    },
+    "temporal.mysql.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.elasticsearch.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.elasticsearch.imageTag": {
+      "type": "string"
+    },
+    "temporal.prometheus.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.prometheus.nodeExporter.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "temporal.grafana.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "prometheus.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "prometheus.nodeExporter.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "prometheus.imagePullSecrets": {
+      "type": "array"
+    },
+    "grafana.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "grafana.replicas": {
+      "type": "number"
+    },
+    "testFramework.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "rbac.create": {
+      "type": "boolean"
+    },
+    "rbac.pspEnabled": {
+      "type": "boolean"
+    },
+    "rbac.namespaced": {
+      "type": "boolean"
+    },
+    "elasticsearch.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "cassandra.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "ingress.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "serviceAccount.create": {
+      "type": "boolean"
+    },
+    "serviceAccount.annotations": {
+      "type": "object"
+    },
+    "serviceAccount.name": {
+      "type": "string"
+    },
+    "otel.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "otel.exporter.otlp.endpoint": {
+      "type": "string"
+    },
+    "otel.exporter.otlp.tracesEndpoint": {
+      "type": "string"
+    },
+    "otel.exporter.otlp.metricsEndpoint": {
+      "type": "string"
+    },
+    "otel.exporter.otlp.insecure": {
+      "type": "boolean"
+    },
+    "otel.exporter.otlp.headers": {
+      "type": "string"
+    },
+    "otel.traces.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "otel.traces.sampler": {
+      "type": "string"
+    },
+    "otel.traces.samplerArg": {
+      "type": "number"
+    },
+    "otel.metrics.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "otel.metrics.exportInterval": {
+      "type": "number"
+    },
+    "otel.logs.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "otel.environment": {
+      "type": "string"
+    },
+    "otel.apollo.serviceName": {
+      "type": "string"
+    },
+    "otel.apollo.serviceVersion": {
+      "type": "string"
+    },
+    "otel.apollo.metricsEndpoint": {
+      "type": "string"
+    },
+    "otel.thermos.serviceName": {
+      "type": "string"
+    },
+    "otel.thermos.serviceVersion": {
+      "type": "string"
+    },
+    "otel.thermos.metricsEndpoint": {
+      "type": "string"
+    },
+    "otel.mercury.serviceName": {
+      "type": "string"
+    },
+    "otel.mercury.serviceVersion": {
+      "type": "string"
+    },
+    "otel.mercury.metricsEndpoint": {
+      "type": "string"
+    },
+    "otel.frontend.serviceName": {
+      "type": "string"
+    },
+    "otel.frontend.serviceVersion": {
+      "type": "string"
+    },
+    "otel.frontend.metricsEndpoint": {
+      "type": "string"
+    },
+    "otel.collector.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "otel.collector.replicaCount": {
+      "type": "number",
+      "value": 1
+    },
+    "otel.collector.image.repository": {
+      "type": "string"
+    },
+    "otel.collector.image.tag": {
+      "type": "string",
+      "value": "0.91.0"
+    },
+    "otel.collector.image.pullPolicy": {
+      "type": "string"
+    },
+    "otel.collector.service.type": {
+      "type": "string"
+    },
+    "otel.collector.service.ports.otlp.port": {
+      "type": "number"
+    },
+    "otel.collector.service.ports.otlp.targetPort": {
+      "type": "number"
+    },
+    "otel.collector.service.ports.otlp.protocol": {
+      "type": "string"
+    },
+    "otel.collector.service.ports.otlp-http.port": {
+      "type": "number"
+    },
+    "otel.collector.service.ports.otlp-http.targetPort": {
+      "type": "number"
+    },
+    "otel.collector.service.ports.otlp-http.protocol": {
+      "type": "string"
+    },
+    "otel.collector.service.ports.jaeger.port": {
+      "type": "number"
+    },
+    "otel.collector.service.ports.jaeger.targetPort": {
+      "type": "number"
+    },
+    "otel.collector.service.ports.jaeger.protocol": {
+      "type": "string"
+    },
+    "otel.collector.service.ports.prometheus.port": {
+      "type": "number"
+    },
+    "otel.collector.service.ports.prometheus.targetPort": {
+      "type": "number"
+    },
+    "otel.collector.service.ports.prometheus.protocol": {
+      "type": "string"
+    },
+    "otel.collector.resources.requests.memory": {
+      "type": "string"
+    },
+    "otel.collector.resources.requests.cpu": {
+      "type": "string"
+    },
+    "otel.collector.resources.limits.memory": {
+      "type": "string"
+    },
+    "otel.collector.resources.limits.cpu": {
+      "type": "string"
+    },
+    "otel.collector.googleCloud.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "otel.collector.googleCloud.projectId": {
+      "type": "string"
+    },
+    "otel.collector.googleCloud.serviceAccount.create": {
+      "type": "boolean"
+    },
+    "otel.collector.googleCloud.serviceAccount.name": {
+      "type": "string"
+    },
+    "otel.collector.googleCloud.serviceAccount.annotations.iam.gke.io/gcp-service-account": {
+      "type": "string"
+    },
+    "otel.collector.config.exporters.debug.verbosity": {
+      "type": "string"
+    },
+    "otel.collector.config.exporters.prometheus.endpoint": {
+      "type": "string"
+    },
+    "otel.collector.config.exporters.googlecloud.project": {
+      "type": "string"
+    },
+    "otel.collector.config.exporters.googlecloud.metric.prefix": {
+      "type": "string"
+    },
+    "otel.collector.config.exporters.googlecloud.trace": {
+      "type": "object"
+    },
+    "otel.collector.config.processors.batch.timeout": {
+      "type": "string"
+    },
+    "otel.collector.config.processors.batch.send_batch_size": {
+      "type": "number"
+    },
+    "otel.collector.config.processors.memory_limiter.limit_mib": {
+      "type": "number"
+    },
+    "otel.collector.config.processors.memory_limiter.check_interval": {
+      "type": "string"
+    },
+    "otel.collector.config.receivers.otlp.protocols.grpc.endpoint": {
+      "type": "string"
+    },
+    "otel.collector.config.receivers.otlp.protocols.http.endpoint": {
+      "type": "string"
+    },
+    "otel.collector.config.receivers.jaeger.protocols.grpc.endpoint": {
+      "type": "string"
+    },
+    "otel.collector.config.extensions.health_check.endpoint": {
+      "type": "string"
+    },
+    "otel.collector.config.extensions.pprof.endpoint": {
+      "type": "string"
+    },
+    "otel.collector.config.extensions.zpages.endpoint": {
+      "type": "string"
+    },
+    "otel.collector.config.service.extensions": {
+      "type": "array"
+    },
+    "otel.collector.config.service.pipelines.traces.receivers": {
+      "type": "array"
+    },
+    "otel.collector.config.service.pipelines.traces.processors": {
+      "type": "array"
+    },
+    "otel.collector.config.service.pipelines.traces.exporters": {
+      "type": "array"
+    },
+    "otel.collector.config.service.pipelines.metrics.receivers": {
+      "type": "array"
+    },
+    "otel.collector.config.service.pipelines.metrics.processors": {
+      "type": "array"
+    },
+    "otel.collector.config.service.pipelines.metrics.exporters": {
+      "type": "array"
+    },
+    "aws.region": {
+      "type": "string"
+    },
+    "aws.s3.lambdaBucketName": {
+      "type": "string"
+    },
+    "aws.lambda.functionName": {
+      "type": "string"
+    },
+    "minio.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "minio.replicaCount": {
+      "type": "number",
+      "value": 1
+    },
+    "minio.strategy.type": {
+      "type": "string"
+    },
+    "minio.strategy.rollingUpdate.maxUnavailable": {
+      "type": "number"
+    },
+    "minio.strategy.rollingUpdate.maxSurge": {
+      "type": "number"
+    },
+    "minio.image.repository": {
+      "type": "string"
+    },
+    "minio.image.tag": {
+      "type": "string",
+      "value": "release-20251209_00"
+    },
+    "minio.image.pullPolicy": {
+      "type": "string"
+    },
+    "minio.service.type": {
+      "type": "string"
+    },
+    "minio.auth.rootUser": {
+      "type": "string"
+    },
+    "minio.auth.rootPassword": {
+      "type": "string"
+    },
+    "minio.persistence.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "minio.persistence.size": {
+      "type": "string"
+    },
+    "minio.persistence.accessMode": {
+      "type": "string"
+    },
+    "minio.persistence.storageClass": {
+      "type": "string"
+    },
+    "minio.resources.requests.memory": {
+      "type": "string"
+    },
+    "minio.resources.requests.cpu": {
+      "type": "string"
+    },
+    "minio.resources.limits.memory": {
+      "type": "string"
+    },
+    "minio.resources.limits.cpu": {
+      "type": "string"
+    },
+    "minio.livenessProbe.httpGet.path": {
+      "type": "string"
+    },
+    "minio.livenessProbe.httpGet.port": {
+      "type": "number"
+    },
+    "minio.livenessProbe.initialDelaySeconds": {
+      "type": "number"
+    },
+    "minio.livenessProbe.periodSeconds": {
+      "type": "number"
+    },
+    "minio.readinessProbe.httpGet.path": {
+      "type": "string"
+    },
+    "minio.readinessProbe.httpGet.port": {
+      "type": "number"
+    },
+    "minio.readinessProbe.initialDelaySeconds": {
+      "type": "number"
+    },
+    "minio.readinessProbe.periodSeconds": {
+      "type": "number"
+    },
+    "minio.extraEnvVars": {
+      "type": "array"
+    },
+    "mercury.enabled": {
+      "type": "boolean",
+      "value": true
+    },
+    "mercury.useKnative": {
+      "type": "boolean"
+    },
+    "mercury.replicaCount": {
+      "type": "number",
+      "value": 1
+    },
+    "mercury.image.repository": {
+      "type": "string"
+    },
+    "mercury.image.tag": {
+      "type": "string",
+      "value": "release-20251209_00"
+    },
+    "mercury.image.pullPolicy": {
+      "type": "string"
+    },
+    "mercury.livenessProbe.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "mercury.readinessProbe.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "mercury.service.type": {
+      "type": "string"
+    },
+    "mercury.service.port": {
+      "type": "number"
+    },
+    "mercury.autoscaling.minScale": {
+      "type": "number"
+    },
+    "mercury.autoscaling.maxScale": {
+      "type": "number"
+    },
+    "mercury.autoscaling.target": {
+      "type": "number"
+    },
+    "mercury.containerConcurrency": {
+      "type": "number"
+    },
+    "mercury.timeoutSeconds": {
+      "type": "number"
+    },
+    "mercury.resources.requests.memory": {
+      "type": "string"
+    },
+    "mercury.resources.requests.cpu": {
+      "type": "string"
+    },
+    "mercury.resources.limits.memory": {
+      "type": "string"
+    },
+    "mercury.resources.limits.cpu": {
+      "type": "string"
+    },
+    "mercury.knative.minReplicas": {
+      "type": "number"
+    },
+    "mercury.knative.replicas": {
+      "type": "number"
+    },
+    "mercury.knative.maxReplicas": {
+      "type": "number"
+    },
+    "mercury.securityContext.allowPrivilegeEscalation": {
+      "type": "boolean"
+    },
+    "mercury.securityContext.runAsNonRoot": {
+      "type": "boolean"
+    },
+    "mercury.securityContext.runAsUser": {
+      "type": "number"
+    },
+    "mercury.securityContext.capabilities.drop": {
+      "type": "array"
+    },
+    "mercury.securityContext.seccompProfile.type": {
+      "type": "string"
+    },
+    "mercury.ingress.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "mercury.ingress.className": {
+      "type": "string"
+    },
+    "mercury.ingress.annotations": {
+      "type": "object"
+    },
+    "mercury.ingress.host": {
+      "type": "string"
+    },
+    "mercury.ingress.tls": {
+      "type": "array"
+    },
+    "mercury.volumeMounts": {
+      "type": "array"
+    },
+    "mercury.volumes": {
+      "type": "array"
+    },
+    "frontend.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "frontend.replicaCount": {
+      "type": "number",
+      "value": 1
+    },
+    "frontend.image.repository": {
+      "type": "string"
+    },
+    "frontend.image.tag": {
+      "type": "string",
+      "value": "latest"
+    },
+    "frontend.image.pullPolicy": {
+      "type": "string"
+    },
+    "frontend.service.type": {
+      "type": "string"
+    },
+    "frontend.service.port": {
+      "type": "number"
+    },
+    "frontend.resources.requests.memory": {
+      "type": "string"
+    },
+    "frontend.resources.requests.cpu": {
+      "type": "string"
+    },
+    "frontend.resources.limits.memory": {
+      "type": "string"
+    },
+    "frontend.resources.limits.cpu": {
+      "type": "string"
+    },
+    "frontend.env.PORT": {
+      "type": "string"
+    },
+    "frontend.env.NODE_ENV": {
+      "type": "string"
+    },
+    "frontend.env.OVERRIDE_BACKEND_URL": {
+      "type": "string"
+    },
+    "frontend.env.NEXT_PUBLIC_DISABLE_SOCIAL_LOGIN": {
+      "type": "string"
+    },
+    "frontend.env.NEXT_PUBLIC_SELF_HOSTED": {
+      "type": "string"
+    },
+    "frontend.ingress.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "frontend.ingress.className": {
+      "type": "string"
+    },
+    "frontend.ingress.annotations": {
+      "type": "object"
+    },
+    "frontend.ingress.host": {
+      "type": "string"
+    },
+    "frontend.ingress.tls": {
+      "type": "array"
+    },
+    "supportBundle.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "supportBundle.supportEmail": {
+      "type": "string"
+    },
+    "supportBundle.troubleshootVersion": {
+      "type": "string"
+    },
+    "supportBundle.outputPath": {
+      "type": "string"
+    },
+    "supportBundle.interactive": {
+      "type": "boolean"
+    },
+    "supportBundle.redact": {
+      "type": "boolean"
+    },
+    "supportBundle.resources.limits.memory": {
+      "type": "string"
+    },
+    "supportBundle.resources.limits.cpu": {
+      "type": "string"
+    },
+    "supportBundle.resources.requests.memory": {
+      "type": "string"
+    },
+    "supportBundle.resources.requests.cpu": {
+      "type": "string"
+    },
+    "supportBundle.persistence.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "supportBundle.persistence.size": {
+      "type": "string"
+    },
+    "supportBundle.persistence.storageClass": {
+      "type": "string"
+    },
+    "supportBundle.collectors.metrics.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "supportBundle.collectors.database.enabled": {
+      "type": "boolean",
+      "value": false
+    },
+    "supportBundle.analyzers.minNodes": {
+      "type": "number"
+    },
+    "supportBundle.analyzers.minMemoryGB": {
+      "type": "number"
+    },
+    "supportBundle.analyzers.minCPU": {
+      "type": "number"
+    },
+    "supportBundle.analyzers.customChecks": {
+      "type": "boolean"
+    },
+    "supportBundle.customCollectors": {
+      "type": "array"
+    },
+    "supportBundle.customAnalyzers": {
+      "type": "array"
+    },
+    "supportBundle.customRedactors": {
+      "type": "array"
+    }
+  }
+}

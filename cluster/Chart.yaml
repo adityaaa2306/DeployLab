@@ -1,0 +1,4 @@
+apiVersion: v2
+name: deploylab
+version: 1.0.0
+description: Disposable synthetic integration lab

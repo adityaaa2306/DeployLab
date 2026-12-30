@@ -1,0 +1,4 @@
+apiVersion: v2
+name: lab-infra
+version: 1.0.0
+description: Disposable synthetic integration lab

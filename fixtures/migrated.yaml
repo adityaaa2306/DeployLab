@@ -1,0 +1,5 @@
+apollo:
+  replicaCount: 3
+frontend:
+  image:
+    tag: "2025-12-09"
