@@ -1,0 +1,73 @@
+name: Qualify
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Synthetic adapter profile
+        type: choice
+        options: [faulty, fixed, unsafe]
+        required: true
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install -g pnpm@11.25.0 && make install
+      - run: make test
+      - name: Check known regression and rejection exit code
+        run: |
+          result=0
+          pnpm deploylab run --gate || result=$?
+          test "$result" -eq 1
+      - name: Gate selected candidate or corrected control
+        env:
+          CANDIDATE: ${{ inputs.candidate || 'fixed' }}
+        run: |
+          if [[ "$CANDIDATE" == fixed ]]; then
+            make gate VALUES=fixtures/migrated.yaml
+          else
+            make gate
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qualification
+          path: reports/
+  kubernetes:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: azure/setup-helm@v4
+        with:
+          version: v3.18.6
+      - run: |
+          npm install -g pnpm@11.25.0
+          make install
+          mkdir -p .cache/bin
+          curl -fsSL https://kind.sigs.k8s.io/dl/v0.30.0/kind-linux-amd64 -o .cache/bin/kind
+          chmod +x .cache/bin/kind
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.7.0/kubeconform-linux-amd64.tar.gz | tar xz -C .cache/bin kubeconform
+          curl -fsSL https://github.com/open-policy-agent/conftest/releases/download/v0.62.0/conftest_0.62.0_Linux_x86_64.tar.gz | tar xz -C .cache/bin conftest
+          echo "$PWD/.cache/bin" >> "$GITHUB_PATH"
+      - run: make policy cluster-demo
+      - name: Check expected lab evidence
+        run: node scripts/verify-demo.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kubernetes-demo
+          path: reports/
