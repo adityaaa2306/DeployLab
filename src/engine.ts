@@ -61,7 +61,10 @@ export function assess(c: Contract, observed: Observation) {
     diagnosis: mismatches.length ? diagnose(c, observed) : null,
   }
 }
-export function accepted(rows: ReturnType<typeof assess>[], policy: Suite['acceptance']) {
+export function accepted(
+  rows: Pick<ReturnType<typeof assess>, 'severity' | 'passed'>[],
+  policy: Suite['acceptance'],
+) {
   const failures = rows.filter((r) => !r.passed)
   return (
     rows.length > 0 &&

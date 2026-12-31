@@ -54,3 +54,7 @@ compose-demo:
 .PHONY: chart-render
 chart-render:
 	pnpm exec tsx scripts/render.ts "$(VALUES)"
+
+.PHONY: sharelocal
+sharelocal: report
+	pnpm exec tsx scripts/sharelocal.ts
