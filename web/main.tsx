@@ -31,6 +31,7 @@ import '@fontsource-variable/inter'
 import './style.css'
 import raw from '../reports/report.json'
 import type { Report, Result } from '../src/engine'
+import { EcoRoute, eco, ecoExports } from './ecoroute'
 import { Summary } from './summary'
 import { ShareLocal, tunnel, tunnelExports } from './sharelocal'
 import { artifacts } from '../src/reports'
@@ -56,7 +57,8 @@ function Logo() {
     </svg>
   )
 }
-function Export({ repo }: { repo: boolean }) {
+type Run = 'simulation' | 'sharelocal' | 'ecoroute'
+function Export({ run }: { run: Run }) {
   const [open, toggle] = useState(false)
   const node = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -91,7 +93,13 @@ function Export({ repo }: { repo: boolean }) {
       </button>
       {open && (
         <div className="menu">
-          {Object.entries(repo ? tunnelExports() : artifacts(report)).map(([k, v]) => (
+          {Object.entries(
+            run === 'ecoroute'
+              ? ecoExports()
+              : run === 'sharelocal'
+                ? tunnelExports()
+                : artifacts(report),
+          ).map(([k, v]) => (
             <button key={k} onClick={() => download(k, v)}>
               {k}
             </button>
@@ -100,11 +108,14 @@ function Export({ repo }: { repo: boolean }) {
             onClick={() => {
               const html = document.documentElement.cloneNode(true) as HTMLElement
               html.querySelector('#root')!.innerHTML = ''
-              html.dataset.run = repo ? 'sharelocal' : 'simulation'
-              download(repo ? 'sharelocal.html' : 'index.html', '<!doctype html>' + html.outerHTML)
+              html.dataset.run = run
+              download(
+                run === 'simulation' ? 'index.html' : run + '.html',
+                '<!doctype html>' + html.outerHTML,
+              )
             }}
           >
-            Interactive HTML · both runs
+            Interactive HTML · all runs
           </button>
         </div>
       )}
@@ -435,19 +446,22 @@ function Simulation() {
     </>
   )
 }
-function selectedRun() {
-  return (location.hash.slice(1) || document.documentElement.dataset.run) === 'sharelocal'
+function selectedRun(): Run {
+  const key = location.hash.slice(1) || document.documentElement.dataset.run
+  return key === 'sharelocal' || key === 'ecoroute' ? key : 'simulation'
 }
 function App() {
-  const [repo, select] = useState(selectedRun)
+  const [run, select] = useState(selectedRun)
   useEffect(() => {
     const change = () => select(selectedRun())
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
   useEffect(() => {
-    document.title = 'DeployLab · ' + (repo ? 'ShareLocal' : 'GitHub to Slack')
-  }, [repo])
+    document.title =
+      'DeployLab · ' +
+      { simulation: 'GitHub to Slack', ecoroute: 'EcoRouteAI', sharelocal: 'ShareLocal' }[run]
+  }, [run])
   return (
     <>
       <header>
@@ -459,7 +473,7 @@ function App() {
           </div>
           <div className="flex gap-4 items-center">
             <div className="mode">
-              {repo ? (
+              {run !== 'simulation' ? (
                 <>
                   <GitFork />
                   Repository run
@@ -471,7 +485,7 @@ function App() {
                 </>
               )}
             </div>
-            <Export repo={repo} key={String(repo)} />
+            <Export run={run} key={run} />
           </div>
         </div>
       </header>
@@ -492,12 +506,15 @@ function App() {
               hash: 'sharelocal',
               blocked: tunnel.blocked,
             },
-          ].map((r, i) => (
-            <a
-              key={r.hash}
-              href={'#' + r.hash}
-              aria-current={repo === (i === 1) ? 'page' : undefined}
-            >
+            {
+              name: 'EcoRouteAI',
+              mode: 'Repository',
+              icon: GitFork,
+              hash: 'ecoroute',
+              blocked: eco.blocked,
+            },
+          ].map((r) => (
+            <a key={r.hash} href={'#' + r.hash} aria-current={run === r.hash ? 'page' : undefined}>
               <r.icon />
               <div>
                 <b>{r.name}</b>
@@ -510,7 +527,7 @@ function App() {
             </a>
           ))}
         </div>
-        {repo ? <ShareLocal /> : <Simulation />}
+        {run === 'ecoroute' ? <EcoRoute /> : run === 'sharelocal' ? <ShareLocal /> : <Simulation />}
       </main>
     </>
   )

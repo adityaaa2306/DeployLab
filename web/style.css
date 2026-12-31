@@ -1073,3 +1073,158 @@ nav button .short {
     width: 203px;
   }
 }
+.runs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.eco .matrixRow {
+  grid-template-columns: 2fr repeat(3, 1fr);
+  font-size: 13px;
+  padding-block: 11px;
+}
+.eco .matrixRow.kicker {
+  font-size: 11px;
+}
+.eco .matrixRow button {
+  height: 36px;
+}
+.eco-observed {
+  margin-block: 16px;
+  overflow-wrap: anywhere;
+}
+.eco-observed p {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.eco-observed b {
+  display: block;
+  margin-bottom: 3px;
+}
+.eco-note {
+  color: #c8c7d3;
+}
+.light {
+  --tier: #5ed9b0;
+}
+.medium {
+  --tier: #ac9aff;
+}
+.heavy {
+  --tier: #f4bf7c;
+}
+.tierLegend,
+.tierBar,
+.tierRow > div {
+  display: flex;
+  gap: 8px;
+}
+.tierLegend {
+  gap: 15px;
+  text-transform: capitalize;
+}
+.tierLegend span:before {
+  content: '';
+  display: inline-block;
+  background: var(--tier);
+  border-radius: 3px;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+}
+.tierRow {
+  margin: 12px 0;
+}
+.tierRow > div {
+  justify-content: space-between;
+}
+.tierRow .tierBar {
+  gap: 3px;
+  margin-top: 5px;
+}
+.tierBar div {
+  background: var(--tier);
+  border-radius: 4px;
+  color: #12141b;
+  text-align: center;
+  font-weight: 650;
+}
+@media (max-width: 1180px) {
+  .runs a div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+  .runs a {
+    gap: 8px;
+    padding: 11px;
+  }
+  .eco .matrixRow {
+    gap: 7px;
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 840px) {
+  .runs a > svg {
+    display: none;
+  }
+}
+@media (max-width: 690px) {
+  .runs a {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 9px;
+    gap: 3px;
+  }
+  .runs a div b {
+    font-size: 13px;
+  }
+  .runs strong {
+    margin-left: 0;
+    font-size: 12px;
+  }
+  .eco .matrixRow {
+    grid-template-columns: 1.65fr repeat(3, 1fr);
+    padding: 10px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .eco .matrixRow.kicker {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+  .eco .matrixRow button svg {
+    margin: 0;
+  }
+  .eco .matrixRow button span {
+    display: none;
+  }
+}
+@media (max-width: 465px) {
+  .runs {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .runs a {
+    flex-direction: row;
+    align-items: center;
+    padding: 9px 12px;
+  }
+  .runs a div {
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+  }
+  .runs a div span {
+    font-size: 11px;
+  }
+  .runs strong {
+    margin: 0 0 0 auto;
+  }
+  .eco .matrixRow {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .eco .matrixRow.kicker {
+    font-size: 8.5px;
+  }
+}

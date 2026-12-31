@@ -88,6 +88,40 @@ try {
       await exported.close()
     }
   }
+
+  await page.setViewportSize({ width: 1440, height: 1100 })
+  await page.locator('.runs a[href="#ecoroute"]').click()
+  await page.getByRole('heading', { name: 'EcoRouteAI' }).waitFor()
+  assert.equal(await page.locator('.eco .matrixRow button').count(), 21)
+  await page.getByText('The scheduler ETA replaced', { exact: false }).waitFor()
+  await page.screenshot({ path: 'docs/ecoroute.png', animations: 'disabled' })
+  await page.getByRole('button', { name: 'candidate Compile status preserved passed' }).click()
+  await page.getByText('The planning message survived', { exact: false }).waitFor()
+  await page.getByRole('button', { name: 'recheck Stored routes retained passed' }).click()
+  await page.getByText('3 saved jobs', { exact: false }).waitFor()
+  for (const width of [320, 390, 480, 720, 970, 1280]) {
+    await page.setViewportSize({ width, height: 860 })
+    assert(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      'EcoRouteAI overflow at ' + width,
+    )
+    if (width === 390) await page.screenshot({ path: '.cache/eco-mobile.png', fullPage: true })
+  }
+  await page.locator('.export').click()
+  const evidence = page.waitForEvent('download')
+  await page.getByText('ecoroute.json').click()
+  await (await evidence).saveAs('.cache/eco-export.json')
+  assert.deepEqual(
+    JSON.parse(readFileSync('.cache/eco-export.json', 'utf8')),
+    JSON.parse(
+      readFileSync(
+        existsSync('reports/ecoroute.json')
+          ? 'reports/ecoroute.json'
+          : 'docs/evidence/ecoroute.json',
+        'utf8',
+      ),
+    ),
+  )
   await page.locator('.runs a[href="#simulation"]').click()
   await page.getByText('Release blocked').waitFor()
 } finally {

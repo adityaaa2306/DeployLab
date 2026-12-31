@@ -2,21 +2,35 @@
 
 **Healthy infrastructure does not guarantee healthy agent workflows.** DeployLab qualifies an upgrade by checking what happened to a customer's work before, during and after the release.
 
-[GitHub to Slack simulation](https://deploylab-qualification.aditya-nimba-3116.chatgpt.site/#simulation) · [ShareLocal repository run](https://deploylab-qualification.aditya-nimba-3116.chatgpt.site/#sharelocal) · [View live-service evidence](docs/evidence/compose.json) · [Inspect chart provenance](docs/provenance.md) · [MIT license](LICENSE)
+[GitHub to Slack simulation](https://deploylab-qualification.aditya-nimba-3116.chatgpt.site/#simulation) · [ShareLocal repository run](https://deploylab-qualification.aditya-nimba-3116.chatgpt.site/#sharelocal) · [EcoRouteAI repository run](https://deploylab-qualification.aditya-nimba-3116.chatgpt.site/#ecoroute) · [View live-service evidence](docs/evidence/compose.json) · [Inspect chart provenance](docs/provenance.md) · [MIT license](LICENSE)
 
 The demo takes one GitHub issue to a synthetic Slack channel. The candidate answers its readiness probe and returns HTTP 200. After the sender misses an acknowledgment, the same issue produces two messages. In a second experiment, the provider rejects revoked consent and the adapter still reports success. DeployLab compares both responses with an independent message ledger and blocks the release.
 
 ![DeployLab desktop report showing three candidate failures and the webhook execution timeline](docs/dashboard.png)
 
-## Two runs, two verdicts
+## Compare three runs
 
-Choose either run at the top of the dashboard. The synthetic adapter is blocked. The [ShareLocal](https://github.com/adityaaa2306/ShareLocal) repository run passed all nine checks using the actual Go client and relay on a local TLS connection.
+Choose a run at the top of the dashboard. The synthetic adapter is blocked. The [ShareLocal](https://github.com/adityaaa2306/ShareLocal) repository run passed all nine checks using the actual Go client and relay on a local TLS connection.
 
 Open any HTTP result to see the expected and observed status, response size, digest and source commit. Each phase served the original 729,880-byte report, returned HTTP 502 during an origin outage, then delivered identical bytes on the same link after restart. The final v0.3.0 recheck used a fresh session. It does not prove in-place rollback.
 
 ![ShareLocal repository run with baseline, candidate and baseline recheck](docs/sharelocal.png)
 
-The dashboard embeds [the recorded ShareLocal run](docs/evidence/sharelocal.json) unless a newer local `reports/sharelocal.json` exists. JSON, JUnit and Markdown exports follow the selected run. Standalone HTML contains both runs and opens on the selected one.
+The dashboard embeds [the recorded ShareLocal run](docs/evidence/sharelocal.json) unless a newer local `reports/sharelocal.json` exists. JSON, JUnit and Markdown exports follow the selected run. Standalone HTML contains all three runs and opens on the selected one.
+
+### EcoRouteAI job recovery and routing
+
+The [EcoRouteAI run](https://deploylab-qualification.aditya-nimba-3116.chatgpt.site/#ecoroute) exercised real Python modules against a shared SQLite database. The candidate passed all seven contracts. On both runs of the older code, a scheduler ETA overwrote the active model’s planning message. DeployLab blocks this release under an all-phases policy because the fallback would bring the issue back.
+
+| Phase | Revision | Checks passed |
+| --- | --- | ---: |
+| Baseline | `529354d` | 6/7 |
+| Candidate | `c031304` | 7/7 |
+| Baseline recheck | `529354d` | 6/7 |
+
+Every phase recovered a job after a process exited with an outstanding claim. The router assigned all 18 chunks of the candidate README. The budget and clinical policy inputs were supplied by the probe, and carbon values are estimates. No LLM ran. See [experiment details](integrations/ecoroute/README.md) and [recorded results](docs/evidence/ecoroute.json).
+
+![EcoRouteAI qualification with a passing candidate and a failing fallback](docs/ecoroute.png)
 
 ## Run it locally
 
@@ -36,6 +50,7 @@ Open `reports/index.html` after the build, or use the [hosted example](https://d
 | --- | --- |
 | `make demo` | Run the deliberately faulty fixture and build all four reports. Completes successfully when the experiment runs, even with a blocked verdict. |
 | `make sharelocal` | Test the pinned ShareLocal releases and refresh the dashboard with new evidence. Requires Go 1.23+, Git, tar and GitHub access. See [the experiment](integrations/sharelocal/README.md). |
+| `make ecoroute` | Run the EcoRouteAI experiment and rebuild the dashboard. Requires uv, Git, tar and network access. Expect a nonzero exit for the blocked verdict. |
 | `make test` | Type-check TypeScript and run the Vitest suite. |
 | `make chart-diff` | Compare sanitized snapshots of the two published chart archives offline. Prints JSON. |
 | `make chart-render` | Download and verify the pinned archives, render both with Helm and check strict YAML parsing. The sample currently fails this separate check. |

@@ -59,3 +59,10 @@ chart-render:
 sharelocal: report
 	@code=0; pnpm exec tsx scripts/sharelocal.ts || code=$$?; \
 	if [ $$code -lt 2 ] && [ -s reports/sharelocal.json ]; then $(MAKE) html || exit 2; fi; exit $$code
+
+.PHONY: ecoroute
+ecoroute:
+	uv venv --allow-existing --python 3.12 .cache/eco-env
+	uv pip install --python .cache/eco-env/bin/python -r integrations/ecoroute/requirements.txt
+	@code=0; pnpm exec tsx scripts/ecoroute.ts || code=$$?; \
+	if [ $$code -lt 2 ] && [ -s reports/ecoroute.json ]; then $(MAKE) report || exit 2; fi; exit $$code
