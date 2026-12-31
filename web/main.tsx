@@ -8,13 +8,12 @@ import {
   Check,
   CircleCheck,
   CircleX,
-  OctagonX,
+  GitFork,
   Activity,
   FileCode2,
   RotateCcw,
   Layers,
   Workflow,
-  ShieldCheck,
   Box,
   GitBranch,
   Search,
@@ -32,6 +31,8 @@ import '@fontsource-variable/inter'
 import './style.css'
 import raw from '../reports/report.json'
 import type { Report, Result } from '../src/engine'
+import { Summary } from './summary'
+import { ShareLocal, tunnel, tunnelExports } from './sharelocal'
 import { artifacts } from '../src/reports'
 
 const report = raw as unknown as Report
@@ -55,7 +56,7 @@ function Logo() {
     </svg>
   )
 }
-function Export() {
+function Export({ repo }: { repo: boolean }) {
   const [open, toggle] = useState(false)
   const node = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -90,7 +91,7 @@ function Export() {
       </button>
       {open && (
         <div className="menu">
-          {Object.entries(artifacts(report)).map(([k, v]) => (
+          {Object.entries(repo ? tunnelExports() : artifacts(report)).map(([k, v]) => (
             <button key={k} onClick={() => download(k, v)}>
               {k}
             </button>
@@ -99,10 +100,11 @@ function Export() {
             onClick={() => {
               const html = document.documentElement.cloneNode(true) as HTMLElement
               html.querySelector('#root')!.innerHTML = ''
-              download('index.html', '<!doctype html>' + html.outerHTML)
+              html.dataset.run = repo ? 'sharelocal' : 'simulation'
+              download(repo ? 'sharelocal.html' : 'index.html', '<!doctype html>' + html.outerHTML)
             }}
           >
-            Interactive HTML
+            Interactive HTML · both runs
           </button>
         </div>
       )}
@@ -285,7 +287,7 @@ function Recovery() {
     </section>
   )
 }
-function App() {
+function Simulation() {
   const [tab, go] = useState(0)
   const [status, filter] = useState('All')
   const [query, search] = useState('')
@@ -307,7 +309,145 @@ function App() {
         40,
       )
   }
-  const Status = blocked ? OctagonX : ShieldCheck
+  return (
+    <>
+      <div className="title">
+        <div>
+          <h1>GitHub to Slack</h1>
+          <p>
+            <GitBranch />v{baseline.version}
+            <ArrowRight />v{candidate.version}
+            <span>·</span>Synthetic workload
+          </p>
+        </div>
+        <div className="health">
+          <Activity />
+          {phases.every((p) => p.healthy) ? 'Infrastructure healthy' : 'Readiness failed'}
+        </div>
+      </div>
+      <Summary
+        blocked={blocked}
+        phases={phases.map((p) => ({ ...p, label: p.phase, version: 'v' + p.version }))}
+        description={
+          failures.length + ' of ' + candidate.results.length + ' candidate contracts failed'
+        }
+        inspect={(p, r) => inspect(phases[p], phases[p].results[r])}
+      />
+      <nav>
+        {['Workload contracts', 'Configuration diff', 'Rollback'].map((label, i) => {
+          const Icon = [Layers, FileCode2, RotateCcw][i]
+          return (
+            <button key={label} aria-current={i === tab} onClick={() => go(i)}>
+              <Icon />
+              <span className="full">{label}</span>
+              <span className="short">{['Contracts', 'Config diff', 'Rollback'][i]}</span>
+              {i === 2 ? (
+                verified ? (
+                  <CircleCheck className="green" />
+                ) : (
+                  <CircleX className="red" />
+                )
+              ) : (
+                <span>{i ? diff.changes.length : candidate.results.length}</span>
+              )}
+            </button>
+          )
+        })}
+      </nav>
+      {tab === 1 ? (
+        <Configuration />
+      ) : tab === 2 ? (
+        <Recovery />
+      ) : (
+        <div className="workspace">
+          <section className="panel tablebox">
+            <div className="tools">
+              <label>
+                <Search />
+                <input
+                  value={query}
+                  onChange={(e) => search(e.target.value)}
+                  placeholder="Search contracts…"
+                  aria-label="Search contracts"
+                />
+              </label>
+              <div className="filters">
+                {['All', 'Failed', 'Passed'].map((s) => (
+                  <button key={s} aria-pressed={status === s} onClick={() => filter(s)}>
+                    {s}{' '}
+                    <span>
+                      {s === 'All'
+                        ? candidate.results.length
+                        : s === 'Failed'
+                          ? failures.length
+                          : candidate.results.length - failures.length}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="row headings">
+              <span>Contract</span>
+              <span>Severity</span>
+              <span>Baseline</span>
+              <span>Candidate</span>
+            </div>
+            {rows.map((c) => {
+              const Icon = groups[c.group]
+              const base = baseline.results.find((r) => r.id === c.id)!
+              return (
+                <button
+                  key={c.id}
+                  className="row item"
+                  aria-pressed={c.id === id}
+                  onClick={() => inspect(candidate, c)}
+                >
+                  <div className="contract">
+                    <Icon />
+                    <div>
+                      {c.name}
+                      <small>{c.group}</small>
+                    </div>
+                  </div>
+                  <span className={'severity ' + c.severity}>
+                    <i />
+                    {c.severity}
+                  </span>
+                  <Badge ok={base.passed} />
+                  <Badge ok={c.passed} />
+                  <ChevronRight />
+                </button>
+              )
+            })}
+            {!rows.length && (
+              <div className="p-8 text-center">No contracts match these filters.</div>
+            )}
+          </section>
+          <Inspector key={phase.phase + id} row={selected} phase={phase.phase} />
+        </div>
+      )}
+      <footer>
+        DeployLab · Synthetic {report.mode} execution{' '}
+        <span>
+          Public Composio charts · {diff.baseline.version} / {diff.candidate.version}
+        </span>
+      </footer>
+    </>
+  )
+}
+function selectedRun() {
+  return (location.hash.slice(1) || document.documentElement.dataset.run) === 'sharelocal'
+}
+function App() {
+  const [repo, select] = useState(selectedRun)
+  useEffect(() => {
+    const change = () => select(selectedRun())
+    window.addEventListener('hashchange', change)
+    return () => window.removeEventListener('hashchange', change)
+  }, [])
+  useEffect(() => {
+    document.title = 'DeployLab · ' + (repo ? 'ShareLocal' : 'GitHub to Slack')
+  }, [repo])
   return (
     <>
       <header>
@@ -319,169 +459,58 @@ function App() {
           </div>
           <div className="flex gap-4 items-center">
             <div className="mode">
-              <FlaskConical />
-              {report.mode === 'fixture' ? 'Offline fixture' : report.mode}
+              {repo ? (
+                <>
+                  <GitFork />
+                  Repository run
+                </>
+              ) : (
+                <>
+                  <FlaskConical />
+                  {report.mode === 'fixture' ? 'Offline fixture' : report.mode}
+                </>
+              )}
             </div>
-            <Export />
+            <Export repo={repo} key={String(repo)} />
           </div>
         </div>
       </header>
       <main className="shell">
-        <div className="title">
-          <div>
-            <h1>GitHub to Slack</h1>
-            <p>
-              <GitBranch />v{baseline.version}
-              <ArrowRight />v{candidate.version}
-              <span>·</span>Synthetic workload
-            </p>
-          </div>
-          <div className="health">
-            <Activity />
-            {phases.every((p) => p.healthy) ? 'Infrastructure healthy' : 'Readiness failed'}
-          </div>
+        <div className="runs" role="group" aria-label="Qualification runs">
+          {[
+            {
+              name: 'GitHub to Slack',
+              mode: 'Simulation',
+              icon: FlaskConical,
+              hash: 'simulation',
+              blocked,
+            },
+            {
+              name: 'ShareLocal',
+              mode: 'Repository',
+              icon: GitFork,
+              hash: 'sharelocal',
+              blocked: tunnel.blocked,
+            },
+          ].map((r, i) => (
+            <a
+              key={r.hash}
+              href={'#' + r.hash}
+              aria-current={repo === (i === 1) ? 'page' : undefined}
+            >
+              <r.icon />
+              <div>
+                <b>{r.name}</b>
+                <span>{r.mode}</span>
+              </div>
+              <strong className={r.blocked ? 'red' : 'green'}>
+                {r.blocked ? <CircleX /> : <CircleCheck />}
+                {r.blocked ? 'Blocked' : 'Approved'}
+              </strong>
+            </a>
+          ))}
         </div>
-        <div className="panel summary">
-          <div className={'verdict ' + (blocked ? 'red' : 'green')}>
-            <div className="flex gap-3 items-center">
-              <Status />
-              {blocked ? 'Release blocked' : 'Release approved'}
-            </div>
-            <p>
-              {failures.length} of {candidate.results.length} candidate contracts failed
-            </p>
-          </div>
-          {phases.map((p) => {
-            const total = p.results.length,
-              pass = p.results.filter((c) => c.passed).length
-            return (
-              <div className="phase" key={p.phase}>
-                <div className="flex items-center justify-between">
-                  <b className="capitalize">{p.phase}</b>
-                  <code>v{p.version}</code>
-                </div>
-                <div className="bars">
-                  {p.results.map((r) => (
-                    <button
-                      className={r.passed ? '' : 'failed'}
-                      key={r.id}
-                      title={r.name + ' · ' + (r.passed ? 'Passed' : 'Failed')}
-                      aria-label={p.phase + ' ' + r.name}
-                      onClick={() => inspect(p, r)}
-                    />
-                  ))}
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>
-                    {pass}/{total} passed
-                  </span>
-                  <strong className={pass === total ? 'green' : 'red'}>
-                    {Math.round((100 * pass) / total)}%
-                  </strong>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-        <nav>
-          {['Workload contracts', 'Configuration diff', 'Rollback'].map((label, i) => {
-            const Icon = [Layers, FileCode2, RotateCcw][i]
-            return (
-              <button key={label} aria-current={i === tab} onClick={() => go(i)}>
-                <Icon />
-                <span className="full">{label}</span>
-                <span className="short">{['Contracts', 'Config diff', 'Rollback'][i]}</span>
-                {i === 2 ? (
-                  verified ? (
-                    <CircleCheck className="green" />
-                  ) : (
-                    <CircleX className="red" />
-                  )
-                ) : (
-                  <span>{i ? diff.changes.length : candidate.results.length}</span>
-                )}
-              </button>
-            )
-          })}
-        </nav>
-        {tab === 1 ? (
-          <Configuration />
-        ) : tab === 2 ? (
-          <Recovery />
-        ) : (
-          <div className="workspace">
-            <section className="panel tablebox">
-              <div className="tools">
-                <label>
-                  <Search />
-                  <input
-                    value={query}
-                    onChange={(e) => search(e.target.value)}
-                    placeholder="Search contracts…"
-                    aria-label="Search contracts"
-                  />
-                </label>
-                <div className="filters">
-                  {['All', 'Failed', 'Passed'].map((s) => (
-                    <button key={s} aria-pressed={status === s} onClick={() => filter(s)}>
-                      {s}{' '}
-                      <span>
-                        {s === 'All'
-                          ? candidate.results.length
-                          : s === 'Failed'
-                            ? failures.length
-                            : candidate.results.length - failures.length}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="row headings">
-                <span>Contract</span>
-                <span>Severity</span>
-                <span>Baseline</span>
-                <span>Candidate</span>
-              </div>
-              {rows.map((c) => {
-                const Icon = groups[c.group]
-                const base = baseline.results.find((r) => r.id === c.id)!
-                return (
-                  <button
-                    key={c.id}
-                    className="row item"
-                    aria-pressed={c.id === id}
-                    onClick={() => inspect(candidate, c)}
-                  >
-                    <div className="contract">
-                      <Icon />
-                      <div>
-                        {c.name}
-                        <small>{c.group}</small>
-                      </div>
-                    </div>
-                    <span className={'severity ' + c.severity}>
-                      <i />
-                      {c.severity}
-                    </span>
-                    <Badge ok={base.passed} />
-                    <Badge ok={c.passed} />
-                    <ChevronRight />
-                  </button>
-                )
-              })}
-              {!rows.length && (
-                <div className="p-8 text-center">No contracts match these filters.</div>
-              )}
-            </section>
-            <Inspector key={phase.phase + id} row={selected} phase={phase.phase} />
-          </div>
-        )}
-        <footer>
-          DeployLab · Synthetic {report.mode} execution{' '}
-          <span>
-            Public Composio charts · {diff.baseline.version} / {diff.candidate.version}
-          </span>
-        </footer>
+        {repo ? <ShareLocal /> : <Simulation />}
       </main>
     </>
   )

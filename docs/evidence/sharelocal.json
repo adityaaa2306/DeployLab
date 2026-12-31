@@ -1,0 +1,121 @@
+{
+  "source": "https://github.com/adityaaa2306/ShareLocal.git",
+  "expected": "f9adbc56982a9463b45482eb62405869ff660e6545689d4722d08227ebd08f43",
+  "runs": [
+    {
+      "phase": "baseline",
+      "version": "v0.3.0",
+      "commit": "9017967d85688a1afa5a739844edb8aeadaf0b3a",
+      "before": {
+        "Status": 200,
+        "Bytes": 729880,
+        "SHA256": "f9adbc56982a9463b45482eb62405869ff660e6545689d4722d08227ebd08f43"
+      },
+      "outage": {
+        "Status": 502,
+        "Bytes": 22,
+        "SHA256": "db4681b3cd27de51d6eed65060e0b89f9894a2bb2fde5e5fed29525ff525067d"
+      },
+      "after": {
+        "Status": 200,
+        "Bytes": 729880,
+        "SHA256": "f9adbc56982a9463b45482eb62405869ff660e6545689d4722d08227ebd08f43"
+      },
+      "results": [
+        {
+          "name": "Original HTML delivered",
+          "passed": true,
+          "severity": "critical"
+        },
+        {
+          "name": "Origin stopped",
+          "passed": true,
+          "severity": "critical"
+        },
+        {
+          "name": "Same link after origin restart",
+          "passed": true,
+          "severity": "critical"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "phase": "candidate",
+      "version": "v0.4.0",
+      "commit": "b3dee07de4940b468850fbaed4358ba78d817430",
+      "before": {
+        "Status": 200,
+        "Bytes": 729880,
+        "SHA256": "f9adbc56982a9463b45482eb62405869ff660e6545689d4722d08227ebd08f43"
+      },
+      "outage": {
+        "Status": 502,
+        "Bytes": 22,
+        "SHA256": "db4681b3cd27de51d6eed65060e0b89f9894a2bb2fde5e5fed29525ff525067d"
+      },
+      "after": {
+        "Status": 200,
+        "Bytes": 729880,
+        "SHA256": "f9adbc56982a9463b45482eb62405869ff660e6545689d4722d08227ebd08f43"
+      },
+      "results": [
+        {
+          "name": "Original HTML delivered",
+          "passed": true,
+          "severity": "critical"
+        },
+        {
+          "name": "Origin stopped",
+          "passed": true,
+          "severity": "critical"
+        },
+        {
+          "name": "Same link after origin restart",
+          "passed": true,
+          "severity": "critical"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "phase": "baseline-recheck",
+      "version": "v0.3.0",
+      "commit": "9017967d85688a1afa5a739844edb8aeadaf0b3a",
+      "before": {
+        "Status": 200,
+        "Bytes": 729880,
+        "SHA256": "f9adbc56982a9463b45482eb62405869ff660e6545689d4722d08227ebd08f43"
+      },
+      "outage": {
+        "Status": 502,
+        "Bytes": 22,
+        "SHA256": "db4681b3cd27de51d6eed65060e0b89f9894a2bb2fde5e5fed29525ff525067d"
+      },
+      "after": {
+        "Status": 200,
+        "Bytes": 729880,
+        "SHA256": "f9adbc56982a9463b45482eb62405869ff660e6545689d4722d08227ebd08f43"
+      },
+      "results": [
+        {
+          "name": "Original HTML delivered",
+          "passed": true,
+          "severity": "critical"
+        },
+        {
+          "name": "Origin stopped",
+          "passed": true,
+          "severity": "critical"
+        },
+        {
+          "name": "Same link after origin restart",
+          "passed": true,
+          "severity": "critical"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "blocked": false
+}

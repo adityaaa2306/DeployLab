@@ -32,25 +32,7 @@ export function artifacts(r: Report) {
     name: 'Release acceptance',
     error: r.blocked ? (r.reason ?? 'Release blocked by acceptance criteria') : '',
   })
-  const junit =
-    '<testsuite name="DeployLab" tests="' +
-    tests.length +
-    '" failures="' +
-    tests.filter((t) => t.error).length +
-    '">\n' +
-    tests
-      .map(
-        (t) =>
-          '<testcase classname="' +
-          t.phase +
-          '" name="' +
-          xml(t.name) +
-          '">' +
-          (t.error ? '<failure message="' + xml(t.error) + '"/>' : '') +
-          '</testcase>',
-      )
-      .join('\n') +
-    '\n</testsuite>'
+  const junit = junitReport(tests)
   const md = [
     '# DeployLab · ' + verdict,
     '',
@@ -84,4 +66,27 @@ export function artifacts(r: Report) {
     ]),
   ].join('\n')
   return { 'report.json': JSON.stringify(r, null, 2), 'junit.xml': junit, 'report.md': md }
+}
+
+export function junitReport(tests: { phase: string; name: string; error: string }[]) {
+  return (
+    '<testsuite name="DeployLab" tests="' +
+    tests.length +
+    '" failures="' +
+    tests.filter((t) => t.error).length +
+    '">\n' +
+    tests
+      .map(
+        (t) =>
+          '<testcase classname="' +
+          xml(t.phase) +
+          '" name="' +
+          xml(t.name) +
+          '">' +
+          (t.error ? '<failure message="' + xml(t.error) + '"/>' : '') +
+          '</testcase>',
+      )
+      .join('\n') +
+    '\n</testsuite>'
+  )
 }

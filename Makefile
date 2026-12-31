@@ -57,4 +57,5 @@ chart-render:
 
 .PHONY: sharelocal
 sharelocal: report
-	pnpm exec tsx scripts/sharelocal.ts
+	@code=0; pnpm exec tsx scripts/sharelocal.ts || code=$$?; \
+	if [ $$code -lt 2 ] && [ -s reports/sharelocal.json ]; then $(MAKE) html || exit 2; fi; exit $$code

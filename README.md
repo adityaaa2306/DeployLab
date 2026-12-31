@@ -2,11 +2,21 @@
 
 **Healthy infrastructure does not guarantee healthy agent workflows.** DeployLab qualifies an upgrade by checking what happened to a customer's work before, during and after the release.
 
-[Open the interactive report](https://deploylab-qualification.aditya-nimba-3116.chatgpt.site) · [View live-service evidence](docs/evidence/compose.json) · [Inspect chart provenance](docs/provenance.md) · [MIT license](LICENSE)
+[GitHub to Slack simulation](https://deploylab-qualification.aditya-nimba-3116.chatgpt.site/#simulation) · [ShareLocal repository run](https://deploylab-qualification.aditya-nimba-3116.chatgpt.site/#sharelocal) · [View live-service evidence](docs/evidence/compose.json) · [Inspect chart provenance](docs/provenance.md) · [MIT license](LICENSE)
 
 The demo takes one GitHub issue to a synthetic Slack channel. The candidate answers its readiness probe and returns HTTP 200. After the sender misses an acknowledgment, the same issue produces two messages. In a second experiment, the provider rejects revoked consent and the adapter still reports success. DeployLab compares both responses with an independent message ledger and blocks the release.
 
 ![DeployLab desktop report showing three candidate failures and the webhook execution timeline](docs/dashboard.png)
+
+## Two runs, two verdicts
+
+Choose either run at the top of the dashboard. The synthetic adapter is blocked. The [ShareLocal](https://github.com/adityaaa2306/ShareLocal) repository run passed all nine checks using the actual Go client and relay on a local TLS connection.
+
+Open any HTTP result to see the expected and observed status, response size, digest and source commit. Each phase served the original 729,880-byte report, returned HTTP 502 during an origin outage, then delivered identical bytes on the same link after restart. The final v0.3.0 recheck used a fresh session. It does not prove in-place rollback.
+
+![ShareLocal repository run with baseline, candidate and baseline recheck](docs/sharelocal.png)
+
+The dashboard embeds [the recorded ShareLocal run](docs/evidence/sharelocal.json) unless a newer local `reports/sharelocal.json` exists. JSON, JUnit and Markdown exports follow the selected run. Standalone HTML contains both runs and opens on the selected one.
 
 ## Run it locally
 
@@ -25,6 +35,7 @@ Open `reports/index.html` after the build, or use the [hosted example](https://d
 | Command | Behavior |
 | --- | --- |
 | `make demo` | Run the deliberately faulty fixture and build all four reports. Completes successfully when the experiment runs, even with a blocked verdict. |
+| `make sharelocal` | Test the pinned ShareLocal releases and refresh the dashboard with new evidence. Requires Go 1.23+, Git, tar and GitHub access. See [the experiment](integrations/sharelocal/README.md). |
 | `make test` | Type-check TypeScript and run the Vitest suite. |
 | `make chart-diff` | Compare sanitized snapshots of the two published chart archives offline. Prints JSON. |
 | `make chart-render` | Download and verify the pinned archives, render both with Helm and check strict YAML parsing. The sample currently fails this separate check. |
@@ -121,7 +132,7 @@ Composio's [BYOC architecture](https://docs.composio.dev/docs/deployment/byoc-ar
 
 **Public charts** come from Composio's actual 0.1.0 and 1.1.0 archives. The offline comparison found 90 tracked changes. A separate [Helm render](docs/evidence/render.json) produced 31 and 44 resources respectively. Strict parsing rejected a repeated label in the newer Namespace manifest. See [source pins, reproduction steps and caveats](docs/provenance.md). The corrected fixture's approval covers the selected contracts only. It does not clear the independent strict rendering finding.
 
-**Runtime services** are entirely synthetic. No proprietary Composio backend, customer credentials, GitHub API, Slack API or Temporal Cloud account is used. OAuth states, signatures and permissions are representative lab protocols. The public archives are never installed. The lab uses its own [application](cluster/) and [dependency](infra/) charts.
+**The GitHub to Slack workload** uses synthetic provider services. No proprietary Composio backend, customer credentials, GitHub API, Slack API or Temporal Cloud account is used. OAuth states, signatures and permissions are representative lab protocols. The public archives are never installed. The lab uses its own [application](cluster/) and [dependency](infra/) charts.
 
 ### Run the live lab
 
